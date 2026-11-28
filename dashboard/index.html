@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar 2 — the pre-token launch radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="kicker">Token Radar · Issue 02 · Snapshot 2026-11-14 · Model radar-3</div>
+  <h1>Token Radar 2</h1>
+  <p class="deck">Every pre-token protocol that matters, ranked by what its token would be worth if it launched tomorrow.</p>
+  <div class="stats" id="stats"></div>
+</header>
+<main>
+  <section class="controls" aria-label="Filters">
+    <input id="q" type="search" placeholder="Search a protocol…" aria-label="Search protocols">
+    <select id="cat" aria-label="Category"><option value="">All categories</option></select>
+    <select id="chain" aria-label="Chain"><option value="">All chains</option></select>
+    <label class="check"><input id="watch" type="checkbox"> Watchlist only</label>
+    <select id="sort" aria-label="Sort by">
+      <option value="implied">Sort: implied value ↓</option>
+      <option value="tvl">Sort: TVL ↓</option>
+      <option value="odds">Sort: launch odds ↓</option>
+      <option value="growth">Sort: 7-day change ↓</option>
+    </select>
+  </section>
+  <p class="count" id="count"></p>
+  <table id="board">
+    <thead>
+      <tr>
+        <th class="num">#</th>
+        <th>Protocol</th>
+        <th>Category</th>
+        <th>Chains</th>
+        <th class="num">TVL</th>
+        <th class="num">7d</th>
+        <th class="num">Launch odds</th>
+        <th class="num">Implied value</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <section id="detail" class="detail" hidden></section>
+  <section class="method">
+    <h2>How radar-3 ranks</h2>
+    <p>Implied value = TVL × category FDV/TVL multiple × launch odds × momentum.
+    The multiple is the median market-cap-per-TVL of the launched tokens in the same
+    category, measured inside this snapshot — an empirical comparable, not a guess.
+    Launch odds come from age, 7-day TVL change, chain breadth and the house floor.
+    Momentum is a damped 7-day change. The board holds the 40-protocol watchlist
+    plus 120 rising pre-token protocols below the floor, chosen by growth-adjusted TVL.
+    Every row is a protocol with no token yet.</p>
+    <p class="fine">Data: DeFiLlama protocols snapshot, 2026-11-14. Values are model estimates
+    of a hypothetical launch, not investment advice. No token named here exists yet;
+    farm steps describe on-chain activity, not a promise of an airdrop.</p>
+  </section>
+</main>
+<footer>Token Radar 2 · radar-3 · built from the sealed snapshot only.</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
